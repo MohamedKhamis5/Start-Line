@@ -2,9 +2,9 @@ import Head from "../components/details/Head";
 import { Link, useParams } from "react-router";
 import About from "../components/details/About";
 import Needs from "../components/details/Needs";
-import { FaAngleLeft,FaAngleRight } from "react-icons/fa";
+import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 
-function InternDetails({internships}) {
+function InternDetails({ internships }) {
   const { id } = useParams();
   const intern = internships.find((intern) => intern.id === id);
   const internIndex = internships.findIndex((intern) => intern.id === id);
@@ -14,9 +14,18 @@ function InternDetails({internships}) {
 
   if (!intern) {
     return (
-      <h1 className="p-5 text-[#10213B] min-h-165 text-xl font-bold bg-[#FCF9F4]">
-        Internship not found
-      </h1>
+      <div className="p-5 min-h-165 bg-[#FCF9F4] flex flex-col  justify-center items-center">
+        <Link
+          to="/"
+          className=" text-[#006A61] font-semibold flex items-center gap-2 absolute lg:left-30 left-10 top-40"
+        >
+          <FaAngleLeft />
+          Back to Internships
+        </Link>
+        <h1 className=" text-[#10213B]  text-3xl tracking-tight font-bold ">
+          Internship Not Found
+        </h1>
+      </div>
     );
   }
 
@@ -36,12 +45,22 @@ function InternDetails({internships}) {
 
       <div className="flex justify-between  w-full px-10 items-center">
         {prev ? (
-          <Link to={`/intern/${prev.id}`} className="flex items-center gap-2 text-red-400"><FaAngleLeft color="red" /> {prev.title}</Link>
+          <Link
+            to={`/intern/${prev.id}`}
+            className="flex items-center gap-2 text-red-400"
+          >
+            <FaAngleLeft color="red" /> {prev.title}
+          </Link>
         ) : (
           <p className="text-red-400 opacity-40">No Previous</p>
         )}
         {next ? (
-          <Link to={`/intern/${next.id}`} className="flex items-center gap-2 text-green-400">{next.title} <FaAngleRight color="green"/></Link>
+          <Link
+            to={`/intern/${next.id}`}
+            className="flex items-center gap-2 text-green-400"
+          >
+            {next.title} <FaAngleRight color="green" />
+          </Link>
         ) : (
           <p className="text-green-400 opacity-40">No Next</p>
         )}

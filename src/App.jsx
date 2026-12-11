@@ -3,6 +3,7 @@ import Header from "./layout/Header";
 import Explore from "./pages/Explore";
 import InternDetails from "./pages/InternDetails";
 import { internships } from "./data/internships";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           path="/intern/:id"
           element={<InternDetails internships={internships} />}
         />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );
